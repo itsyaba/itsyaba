@@ -584,7 +584,7 @@ ${P.openSource}
 
 ${P.footer}
 
-<sub>Every picture here is drawn by <a href="scripts/build.mjs">scripts/build.mjs</a> and redrawn every night from my GitHub data.</sub>
+<sub>Every picture here is drawn by <a href="scripts/build.mjs">scripts/build.mjs</a> and redrawn every week from my GitHub data.</sub>
 `
   fs.writeFileSync(path.join(ROOT, "README.md"), readme)
   console.log(`drew ${fs.readdirSync(OUT).filter((f) => f.endsWith(".svg")).length} pictures`, st)
