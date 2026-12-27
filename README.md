@@ -8,25 +8,15 @@
 <a href="mailto:yabahane@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-mail-dark.svg"><img src="assets/link-mail-light.svg" height="48" alt="Email"></picture></a>
 </p>
 
-<picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/stats-phone-dark.svg"><source media="(max-width: 600px)" srcset="assets/stats-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg"><img src="assets/stats-light.svg" width="100%" alt="On GitHub: 3,848 contributions in the past year, a 0-day streak right now, longest streak 118 days, 8 pull requests merged into other people&#39;s public repositories."></picture>
+<picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/stats-phone-dark.svg"><source media="(max-width: 600px)" srcset="assets/stats-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg"><img src="assets/stats-light.svg" width="100%" alt="On GitHub: 3,931 contributions in the past year, a 120-day streak right now, longest streak 120 days, 8 pull requests merged into other people&#39;s public repositories."></picture>
 
-<picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/year-phone-dark.svg"><source media="(max-width: 600px)" srcset="assets/year-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/year-dark.svg"><img src="assets/year-light.svg" width="100%" alt="3,848 contributions in the past year, one glass bead per day. Busiest day 24 Dec, with 355."></picture>
+<picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/year-phone-dark.svg"><source media="(max-width: 600px)" srcset="assets/year-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/year-dark.svg"><img src="assets/year-light.svg" width="100%" alt="3,931 contributions in the past year, one glass bead per day. Busiest day 24 Dec, with 355."></picture>
 
 <h3>Things I've made</h3>
 
 <p>
 <a href="https://github.com/itsyaba/melodify"><picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/app-melodify-phone-dark.svg"><source media="(max-width: 600px)" srcset="assets/app-melodify-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/app-melodify-dark.svg"><img src="assets/app-melodify-light.svg" width="49%" alt="Melodify (iPhone &amp; Android): An offline-first music player. No accounts, no streaming, no ads: it plays the files on your phone."></picture></a>
 <a href="https://patchwork-editor.vercel.app"><picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/app-patchwork-phone-dark.svg"><source media="(max-width: 600px)" srcset="assets/app-patchwork-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/app-patchwork-dark.svg"><img src="assets/app-patchwork-light.svg" width="49%" alt="Patchwork (Web · AI): An AI site builder where your own edits survive. Every visual tweak becomes a real code edit."></picture></a>
-</p>
-
-<p>
-<a href="https://melon-jelly-tau.vercel.app"><picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/app-melon-jelly-phone-dark.svg"><source media="(max-width: 600px)" srcset="assets/app-melon-jelly-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/app-melon-jelly-dark.svg"><img src="assets/app-melon-jelly-light.svg" width="49%" alt="Melon Jelly (Web · WebGPU): A slice of watermelon jelly you can pull and cut, simulated as a real soft body with hand-written shaders."></picture></a>
-<a href="https://github.com/itsyaba/forge"><picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/app-forge-phone-dark.svg"><source media="(max-width: 600px)" srcset="assets/app-forge-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/app-forge-dark.svg"><img src="assets/app-forge-light.svg" width="49%" alt="Forge (iPhone &amp; Android): A workout planner for people who don&#39;t know what a workout looks like yet. It walks you through every set."></picture></a>
-</p>
-
-<p>
-<a href="https://github.com/itsyaba/Leash"><picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/app-leash-phone-dark.svg"><source media="(max-width: 600px)" srcset="assets/app-leash-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/app-leash-dark.svg"><img src="assets/app-leash-light.svg" width="49%" alt="Leash (Android): Puts addictive apps on a leash, with real time limits and cooldowns that are hard to get around."></picture></a>
-<a href="https://github.com/itsyaba/redactenv"><picture><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/app-redactenv-phone-dark.svg"><source media="(max-width: 600px)" srcset="assets/app-redactenv-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/app-redactenv-dark.svg"><img src="assets/app-redactenv-light.svg" width="49%" alt="redactenv (Node · npm): Scrubs API keys, tokens and secrets out of a Node server&#39;s responses, error pages and logs."></picture></a>
 </p>
 
 <p>
@@ -45,4 +35,4 @@
   <a href="https://wakatime.com/@2b224cfe-965f-4f77-99f7-65a66228c302"><img src="https://wakatime.com/badge/user/2b224cfe-965f-4f77-99f7-65a66228c302.svg" alt="Coding time on WakaTime" /></a>
 </p>
 
-<sub>Every picture here is drawn by <a href="scripts/build.mjs">scripts/build.mjs</a> and redrawn every night from my GitHub data.</sub>
+<sub>Every picture here is drawn by <a href="scripts/build.mjs">scripts/build.mjs</a> and redrawn every week from my GitHub data.</sub>
