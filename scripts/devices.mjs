@@ -106,34 +106,6 @@ const ART = {
     o += [0, 1, 2].map((i) => rect(x0 + W * 0.75 - 2.4, qy - 2 + i * 1.8, 4.8, 0.9, 0.45, gray, 'opacity=".6"')).join("")
     return o
   },
-  // a list of sets that tick off one by one
-  forge(t, s) {
-    let o = rect(s.x + 10, s.y + 24, s.w * 0.55, 9, 4.5, t.ink, 'opacity=".75"')
-    const rows = 4
-    for (let i = 0; i < rows; i++) {
-      const y = s.y + 48 + i * ((s.h - 60) / rows)
-      o += rect(s.x + 8, y, s.w - 16, (s.h - 60) / rows - 6, 8, t.glass, `stroke="${t.line}"`)
-      o += rect(s.x + 16, y + 9, s.w * 0.38, 6, 3, t.slate, 'opacity=".5"')
-      o += `<circle cx="${r1(s.x + s.w - 22)}" cy="${r1(y + ((s.h - 60) / rows - 6) / 2)}" r="7" fill="${t.line}"/>`
-      o += `<circle class="tick" style="animation-delay:${i * 0.45}s" cx="${r1(s.x + s.w - 22)}" cy="${r1(y + ((s.h - 60) / rows - 6) / 2)}" r="7" fill="${t.go}"/>`
-    }
-    return o
-  },
-  // a ring of time running out, then a lock
-  leash(t, s) {
-    const cx = s.x + s.w / 2
-    const cy = s.y + s.h * 0.45
-    const r = s.w * 0.32
-    const c = 2 * Math.PI * r
-    let o = `<circle cx="${r1(cx)}" cy="${r1(cy)}" r="${r1(r)}" fill="none" stroke="${t.line}" stroke-width="8"/>`
-    o += `<circle class="drain" style="--c:${r1(c)}" cx="${r1(cx)}" cy="${r1(cy)}" r="${r1(r)}" fill="none" stroke="${t.ultra}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${r1(c)}" transform="rotate(-90 ${r1(cx)} ${r1(cy)})"/>`
-    o += rect(cx - 9, cy - 3, 18, 14, 3, t.ink)
-    o += `<path d="M${r1(cx - 5)} ${r1(cy - 3)}v-4a5 5 0 0 1 10 0v4" fill="none" stroke="${t.ink}" stroke-width="2.4"/>`
-    const by = cy + r + 22
-    o += rect(s.x + 14, by, s.w - 28, 10, 5, t.slate, 'opacity=".35"')
-    o += rect(s.x + 24, by + 18, s.w - 48, 10, 5, t.slate, 'opacity=".25"')
-    return o
-  },
   // a page being edited: one card selected and resized by hand
   patchwork(t, s) {
     let o = rect(s.x + 10, s.y + 10, s.w - 20, 8, 4, t.slate, 'opacity=".35"')
@@ -149,50 +121,6 @@ const ART = {
       [s.x + 20 + 2 * cw, cy + ch],
     ])
       o += rect(x - 3, y - 3, 6, 6, 1.5, t.ultra)
-    return o
-  },
-  // a slice of watermelon jelly that wobbles
-  "melon-jelly"(t, s) {
-    const cx = s.x + s.w / 2
-    const cy = s.y + s.h * 0.34
-    const r = Math.min(s.w * 0.4, s.h * 0.62)
-    const arc = (rr) => `M${r1(cx - rr)} ${r1(cy)}A${r1(rr)} ${r1(rr)} 0 0 0 ${r1(cx + rr)} ${r1(cy)}Z`
-    let o = `<ellipse cx="${r1(cx)}" cy="${r1(cy + r + 6)}" rx="${r1(r * 0.8)}" ry="4" fill="${t.shade}" class="shadow"/>`
-    o += `<g class="wobble"><path d="${arc(r)}" fill="#3fae6a"/><path d="${arc(r - 5)}" fill="#e9f7e4"/><path d="${arc(r - 9)}" fill="#ff5c7a" opacity=".92"/>`
-    o += `<path d="M${r1(cx - r * 0.55)} ${r1(cy + 4)}q${r1(r * 0.3)} ${r1(r * 0.25)} ${r1(r * 0.7)} ${r1(r * 0.05)}" stroke="#fff" stroke-opacity=".55" stroke-width="3" fill="none" stroke-linecap="round"/>`
-    for (const [a, d] of [
-      [-0.5, 0.45],
-      [0, 0.6],
-      [0.5, 0.45],
-      [-0.25, 0.3],
-      [0.25, 0.3],
-    ])
-      o += `<ellipse cx="${r1(cx + a * r)}" cy="${r1(cy + d * r)}" rx="2" ry="3" fill="#2a1a24"/>`
-    o += `</g><line class="slice" x1="${r1(cx + 4)}" y1="${r1(cy - 8)}" x2="${r1(cx - 4)}" y2="${r1(cy + r + 4)}" stroke="${t.ultra}" stroke-width="2" stroke-linecap="round"/>`
-    return o
-  },
-  // a response whose secret gets covered before it leaves
-  redactenv(t, s) {
-    const lh = 15
-    let o = ""
-    const line = (i, parts) => {
-      let x = s.x + 10
-      const y = s.y + 12 + i * lh
-      for (const [w, c, cls] of parts) {
-        o += rect(x, y, w, 7, 3.5, c, cls ? `class="${cls}"` : "")
-        x += w + 5
-      }
-    }
-    line(0, [[8, "#3ddc84"], [44, "#98a0b8"], [30, "#6b74a0"]])
-    line(1, [[10, "#ff8fa3"], [26, "#98a0b8"]])
-    line(2, [[18, "#6b74a0"], [40, "#98a0b8"]])
-    line(3, [[18, "#6b74a0"], [56, "#f5c04a"]])
-    line(4, [[10, "#ff8fa3"]])
-    line(5, [[8, "#3ddc84"], [12, "#e8eaf2"]])
-    // the mask slides over the secret
-    const mx = s.x + 10 + 18 + 5
-    const my = s.y + 12 + 3 * lh - 3
-    o += `<g class="mask">${rect(mx, my, 60, 13, 6.5, t.ultra)}${[0, 1, 2, 3, 4].map((i) => `<circle cx="${mx + 12 + i * 9}" cy="${my + 6.5}" r="2" fill="#fff"/>`).join("")}</g>`
     return o
   },
   // a prompt, then a voice: bars that talk
@@ -241,11 +169,6 @@ export function device(t, p, b, kit) {
 device.css = `
 .breathe{transform-box:fill-box;transform-origin:center;animation:breathe 2.4s ease-in-out infinite}@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
 .scrub{transform-box:fill-box;transform-origin:left;animation:scrub 6s linear infinite}@keyframes scrub{from{transform:scaleX(.05)}to{transform:scaleX(1)}}
-.tick{transform-box:fill-box;transform-origin:center;animation:tick 4.5s cubic-bezier(.3,1.6,.5,1) infinite both}@keyframes tick{0%,10%{transform:scale(0)}18%,85%{transform:scale(1)}95%,100%{transform:scale(0)}}
-.drain{animation:drain 5s ease-in-out infinite}@keyframes drain{0%{stroke-dashoffset:0}80%,100%{stroke-dashoffset:calc(var(--c) * .9px)}}
 .grow{transform-box:fill-box;transform-origin:left;animation:grow 3.5s cubic-bezier(.5,0,.3,1) infinite alternate}@keyframes grow{0%,20%{transform:scaleX(1)}80%,100%{transform:scaleX(.72)}}
-.wobble{transform-box:fill-box;transform-origin:50% 0;animation:wobble 2.8s ease-in-out infinite}@keyframes wobble{0%,100%{transform:scale(1,1)}20%{transform:scale(1.06,.92)}40%{transform:scale(.97,1.05)}60%{transform:scale(1.02,.98)}}
-.slice{stroke-dasharray:120;animation:slice 2.8s ease-in-out infinite}@keyframes slice{0%,5%{stroke-dashoffset:120;opacity:1}18%{stroke-dashoffset:0;opacity:1}35%,100%{stroke-dashoffset:0;opacity:0}}
-.mask{transform-box:fill-box;animation:mask 3.5s cubic-bezier(.6,0,.3,1) infinite}@keyframes mask{0%,15%{transform:translateX(120px)}40%,85%{transform:none}100%{transform:translateX(120px)}}
 .talk{transform-box:fill-box;transform-origin:center;animation:talk 1.1s ease-in-out infinite alternate}@keyframes talk{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
 .snap{transform-box:fill-box;transform-origin:center;animation:snap 5s cubic-bezier(.3,1.4,.5,1) infinite both}@keyframes snap{0%{transform:scale(.6);opacity:0}12%,88%{transform:none;opacity:1}100%{transform:scale(.9);opacity:0}}`
